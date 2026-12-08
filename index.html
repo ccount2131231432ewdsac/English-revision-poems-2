@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Conflict Poetry — Revision Guide</title>
+  <style>
+    :root{--paper:#f5f2eb;--card:#fffdf8;--ink:#202820;--muted:#687269;--green:#245c48;--green-light:#e5eee6;--line:#dce1d8;--orange:#d58252;--shadow:0 12px 34px #2639290d}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+    header{padding:54px 24px 36px;background:radial-gradient(ellipse at 82% 5%,#dce9d9 0,transparent 38%),var(--paper)}
+    .hero,.layout{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;color:var(--green);font-weight:750}.hero h1{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.04em;margin:13px 0}.hero p{max-width:690px;color:#4f5a50;font-size:1.08rem;margin:15px 0 0}.hero-note{display:inline-flex;gap:8px;align-items:center;margin-top:22px;background:#fffdf8bd;border:1px solid var(--line);padding:8px 13px;border-radius:99px;color:#526155;font-size:.88rem}
+    .layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:32px;padding:10px 24px 80px;align-items:start}.side{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:var(--card);border:1px solid var(--line);padding:19px;border-radius:18px;box-shadow:var(--shadow)}.side h2{font-size:.9rem;margin:0 0 12px}.side nav{display:grid;gap:4px}.side a{font-size:.88rem;color:#48554b;text-decoration:none;padding:6px 8px;border-radius:8px}.side a:hover,.side a:focus{background:var(--green-light);color:var(--green)}.side .num{display:inline-block;width:24px;color:#8b958b;font-variant-numeric:tabular-nums}.tools{display:flex;gap:10px;margin:0 0 22px}.tools input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font:inherit;outline-color:var(--green)}.count{font-size:.82rem;color:var(--muted);white-space:nowrap;align-self:center}.poem{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px 28px;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:20px}.poem-head{display:flex;gap:14px;align-items:flex-start}.poem-number{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--green-light);color:var(--green);font-weight:800}.poem h2{font:600 1.55rem/1.2 Georgia,serif;margin:4px 0 4px}.poet{color:var(--muted);font-size:.9rem}.topic{margin-left:auto;font-size:.74rem;color:var(--green);background:#edf3eb;border-radius:99px;padding:5px 10px;white-space:nowrap}.point{margin:20px 0 0;padding-top:16px;border-top:1px solid #e9ebe5}.point h3{margin:0 0 6px;font-size:.94rem;color:var(--green)}.point p{margin:0;color:#414a42}.point p+p{margin-top:7px}.tip{padding:16px 18px;border-radius:14px;background:#eee9dc;color:#475247;font-size:.92rem;margin:25px 0}.tip strong{color:var(--ink)}.empty{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 32px}
+    @media(max-width:760px){header{padding:38px 18px 26px}.layout{display:block;padding:8px 14px 50px}.side{position:relative;top:auto;max-height:none;margin-bottom:18px}.side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side h2{margin-bottom:8px}.poem{padding:20px;margin-bottom:13px}.poem-head{gap:10px}.topic{display:none}.tools{position:sticky;top:0;z-index:2;padding:8px 0;background:var(--paper)}.count{font-size:.74rem}}
+  </style>
+  <style>
+    .side a.active{background:var(--green);color:#fff;font-weight:700}.side a.active .num{color:#d8e7dc}
+    .view-tabs{display:flex;gap:8px;padding:6px;background:#e9e8df;border-radius:14px;margin:0 0 20px}
+    .view-tabs button{flex:1;border:0;border-radius:10px;padding:11px 14px;background:transparent;color:#58645a;font:inherit;font-weight:650;cursor:pointer}
+    .view-tabs button.active{background:var(--card);color:var(--green);box-shadow:0 2px 8px #26392912}
+    .text-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px 28px;box-shadow:var(--shadow)}
+    .text-panel h2{font:600 1.7rem Georgia,serif;margin:0 0 5px}.text-panel .poet{margin-bottom:20px}
+    .text-note{padding:15px 17px;background:var(--green-light);border-radius:12px;color:#405347;margin:14px 0}
+    .text-link{display:inline-block;color:var(--green);font-weight:700;margin:8px 0 18px}
+    .personal-copy{display:block;width:100%;min-height:310px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#fffefb;padding:15px;font:1rem/1.75 Georgia,serif;color:var(--ink)}
+    .save-note{font-size:.83rem;color:var(--muted);margin-top:8px}
+    @media(max-width:760px){.view-tabs{position:sticky;top:0;z-index:3}.text-panel{padding:20px}}
+  </style>
+</head>
+<body>
+  <header><div class="hero"><div class="eyebrow">Year 10 • English Literature</div><h1>Conflict poetry</h1><p>A detailed, poem-by-poem guide with phrase anchors, context, language, structure, form and word meanings.</p><div class="hero-note">✦ &nbsp;Use the poem menu or search to revise</div></div></header>
+  <div class="layout">
+    <aside class="side"><h2>Jump to a poem</h2><nav id="poem-nav"></nav></aside>
+    <main>
+      <div class="view-tabs" role="tablist" aria-label="Study view"><button type="button" class="active" id="notes-tab" role="tab" aria-selected="true">Revision points</button><button type="button" id="text-tab" role="tab" aria-selected="false">Full poem</button></div>
+      <div id="notes-view">
+      <div class="tools"><input id="search" type="search" placeholder="Search poems or ideas (e.g. identity, war)…" aria-label="Search poems and ideas"><span class="count" id="count" aria-live="polite"></span></div>
+      <div id="poems">
+        <section class="poem" id="poem-1" data-search="anger revenge friendship hidden feelings society william blake"><div class="poem-head"><span class="poem-number">01</span><div><h2>A Poison Tree</h2><div class="poet">William Blake</div></div><span class="topic">Anger · revenge</span></div><div class="point"><h3>1. Message and Context</h3><p>Blake suggests that hidden anger can grow into hatred and cause harm. The poem comes from <em>Songs of Experience</em>, a collection that often questions injustice, authority and human behaviour.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>The tree and its fruit form an extended metaphor for anger growing. The regular, song-like rhythm contrasts with the dark message. The speaker resolves anger with a friend through honesty, but hides anger towards a foe, allowing it to grow.</p></div></section>
+        <section class="poem" id="poem-2" data-search="destruction sennacherib army god religion power lord byron biblical"><div class="poem-head"><span class="poem-number">02</span><div><h2>The Destruction of Sennacherib</h2><div class="poet">Lord Byron</div></div><span class="topic">War · divine power</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem presents human armies and rulers as powerless against divine power. Byron retells a biblical account of the Assyrian army’s defeat.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Animal similes first make the army seem powerful, then the imagery turns to death and weakness. The quick, galloping rhythm echoes the army’s movement. The poem moves from confident attack to sudden destruction.</p></div></section>
+        <section class="poem" id="poem-3" data-search="prelude nature fear memory guilt power william wordsworth romantic"><div class="poem-head"><span class="poem-number">03</span><div><h2>Extract from The Prelude</h2><div class="poet">William Wordsworth</div></div><span class="topic">Nature · fear</span></div><div class="point"><h3>1. Message and Context</h3><p>Nature is more powerful than humans and can transform how people see the world. Wordsworth was a Romantic poet who valued nature and its emotional effect.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Personification makes nature seem alive and threatening. The speaker’s feelings shift from confidence to fear and guilt. The flowing blank verse and enjambment make the memory feel personal and continuous.</p></div></section>
+        <section class="poem" id="poem-4" data-search="man he killed war killing enemy friendship class boer thomas hardy"><div class="poem-head"><span class="poem-number">04</span><div><h2>The Man He Killed</h2><div class="poet">Thomas Hardy</div></div><span class="topic">War · humanity</span></div><div class="point"><h3>1. Message and Context</h3><p>War can make ordinary people kill someone they might otherwise have befriended. Hardy wrote during the era of the Boer War and questions the logic behind killing.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Conversational language makes the speaker sound as if he is thinking aloud. The regular stanza pattern contrasts with his uncertainty. His repeated justifications make the reasons for killing seem increasingly weak.</p></div></section>
+        <section class="poem" id="poem-5" data-search="cousin kate betrayal gender class inequality victorian christina rossetti"><div class="poem-head"><span class="poem-number">05</span><div><h2>Cousin Kate</h2><div class="poet">Christina Rossetti</div></div><span class="topic">Gender · class</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem explores betrayal, gender inequality and the different treatment of women. In Victorian society, women had fewer rights and less social power.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Contrasts between the speaker and Kate reveal unequal treatment. Natural and ownership imagery suggest the speaker was used and discarded. The ballad form gives the story a steady rhythm, while the speaker’s voice challenges society’s judgement.</p></div></section>
+        <section class="poem" id="poem-6" data-search="catrin mother daughter family relationship independence birth conflict gillian clarke"><div class="poem-head"><span class="poem-number">06</span><div><h2>Catrin</h2><div class="poet">Gillian Clarke</div></div><span class="topic">Family · independence</span></div><div class="point"><h3>1. Message and Context</h3><p>A mother and daughter can love each other while still struggling for independence. Clarke explores an everyday family conflict through memories of childbirth and growing up.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>The “red rope” image suggests both the umbilical cord and an emotional bond. The two stanzas shift between the memory of birth and the present relationship. Free verse and direct address create a personal voice.</p></div></section>
+        <section class="poem" id="poem-7" data-search="charge light brigade war soldiers courage death crimea tennyson"><div class="poem-head"><span class="poem-number">07</span><div><h2>The Charge of the Light Brigade</h2><div class="poet">Alfred, Lord Tennyson</div></div><span class="topic">War · sacrifice</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem honours soldiers’ courage while showing the cost of a mistaken order. It responds to the disastrous Charge of the Light Brigade during the Crimean War.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Repetition and driving rhythm imitate the movement of horses and soldiers. The “valley of Death” allusion makes the charge sound both heroic and fatal. Refrains honour the soldiers while the poem describes their losses.</p></div></section>
+        <section class="poem" id="poem-8" data-search="exposure war soldiers cold fear waiting hopelessness wilfred owen first world war"><div class="poem-head"><span class="poem-number">08</span><div><h2>Exposure</h2><div class="poet">Wilfred Owen</div></div><span class="topic">War · suffering</span></div><div class="point"><h3>1. Message and Context</h3><p>The soldiers suffer from cold, fear and waiting as much as from combat. Owen served in the First World War and wrote about its harsh realities.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Personification makes the weather seem like an enemy. The repeated refrain stresses hopelessness and inaction. The circular structure returns the soldiers to the same suffering, with no clear progress or victory.</p></div></section>
+        <section class="poem" id="poem-9" data-search="poppies mother grief loss memory family war separation jane weir"><div class="poem-head"><span class="poem-number">09</span><div><h2>Poppies</h2><div class="poet">Jane Weir</div></div><span class="topic">Family · loss</span></div><div class="point"><h3>1. Message and Context</h3><p>War affects families as well as soldiers. The poem focuses on a mother dealing with separation and possible loss; the poppy connects private grief with public remembrance.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Domestic details mix with images of war, showing conflict entering ordinary life. The poem moves through memories and ends with the speaker alone. Free verse and enjambment create a flowing, reflective voice.</p></div></section>
+        <section class="poem" id="poem-10" data-search="war photographer carole satyamurti photography suffering memory audience distant conflict"><div class="poem-head"><span class="poem-number">10</span><div><h2>War Photographer</h2><div class="poet">Carole Satyamurti</div></div><span class="topic">War · memory</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem explores the photographer’s emotional burden and the distance between people experiencing war and those viewing it from safety. It considers the effects of recording and witnessing conflict.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Photography and image-making connect the photographer’s workroom with places of conflict. The structure moves between the photographer’s memories and the photographs’ viewers. Regular stanzas contrast with the disturbing subject matter.</p></div></section>
+        <section class="poem" id="poem-11" data-search="belfast confetti troubles political violence language confusion checkpoint ciaran carson northern ireland"><div class="poem-head"><span class="poem-number">11</span><div><h2>Belfast Confetti</h2><div class="poet">Ciaran Carson</div></div><span class="topic">Political violence · confusion</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem shows political violence disrupting everyday life and leaving people confused and trapped. Carson grew up in Belfast during the Troubles.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Punctuation becomes a metaphor for weapons and broken communication. Enjambment and disrupted lines reflect chaos. The poem shifts from a riot to the speaker at a checkpoint and ends without a clear escape.</p></div></section>
+        <section class="poem" id="poem-12" data-search="class game class prejudice identity inequality society mary casey"><div class="poem-head"><span class="poem-number">12</span><div><h2>The Class Game</h2><div class="poet">Mary Casey</div></div><span class="topic">Class · prejudice</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem challenges class prejudice and the way people judge others by their speech, clothes and background.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Rhetorical questions challenge the listener’s assumptions. Repetition and lists build the speaker’s argument. The conversational voice and dialect express pride in the speaker’s identity.</p></div></section>
+        <section class="poem" id="poem-13" data-search="no problem racism discrimination identity society prejudice benjamin zephaniah"><div class="poem-head"><span class="poem-number">13</span><div><h2>No Problem</h2><div class="poet">Benjamin Zephaniah</div></div><span class="topic">Race · identity</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem challenges racism and rejects the idea that the person experiencing prejudice is to blame. Zephaniah often wrote about race and social injustice.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Repetition of the title phrase becomes a defiant refrain. Dialect gives the speaker a distinctive voice and challenges ideas about “correct” English. The poem moves from describing prejudice towards self-assertion.</p></div></section>
+        <section class="poem" id="poem-14" data-search="what were they like vietnam war culture destruction denise levertov identity"><div class="poem-head"><span class="poem-number">14</span><div><h2>What Were They Like?</h2><div class="poet">Denise Levertov</div></div><span class="topic">War · culture</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem asks what happens to a culture and its people after war destroys their homes and way of life. It responds to the Vietnam War.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>The question-and-answer structure contrasts cultural life before the war with destruction afterwards. Calm questions sit beside devastating answers. The repeated questions emphasise how much has been lost or cannot be recovered.</p></div></section>
+        <section class="poem" id="poem-15" data-search="half-caste identity racism prejudice society john agard mixed race dialect"><div class="poem-head"><span class="poem-number">15</span><div><h2>Half-caste</h2><div class="poet">John Agard</div></div><span class="topic">Identity · prejudice</span></div><div class="point"><h3>1. Message and Context</h3><p>The poem challenges racism and the idea that mixed-race identity is incomplete. Agard confronts the label and asks the reader to examine their assumptions.</p></div><div class="point"><h3>2. Language, Structure and Form</h3><p>Caribbean dialect and wordplay challenge the authority of formal English. Repeated questions mock the logic behind the term. The speaker controls the conversation and demands that the listener reconsider their judgement.</p></div></section>
+      </div>
+      <div class="empty" id="empty">No poems match that search. Try a theme such as “war”, “identity” or “family”.</div>
+      <div class="tip"><strong>Revision tip:</strong> When you discuss a method, explain how it supports the poem’s message. For example: “The repeated refrain makes the soldiers’ hopeless waiting feel inescapable.”</div>
+      </div>
+      <div id="text-view" hidden><section class="text-panel"><h2 id="text-title"></h2><div class="poet" id="text-poet"></div><div id="text-content"></div></section></div>
+    </main>
+  </div>
+  <footer>Use your anthology to check the poem wording and your teacher’s notes for details specific to your class.</footer>
+  <script>
+    const poems=[...document.querySelectorAll('.poem')],nav=document.getElementById('poem-nav'),search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty');
+    let current=poems[0],mode='notes';
+    poems.forEach((p,i)=>{const a=document.createElement('a');a.href='#'+p.id;a.dataset.target=p.id;a.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+p.querySelector('h2').textContent;a.addEventListener('click',e=>{e.preventDefault();setCurrent(p);if(mode==='notes')p.scrollIntoView({behavior:'smooth',block:'start'})});nav.appendChild(a)});
+    const methods={
+      'poem-1':['The tree and fruit form an extended metaphor for anger growing. Nature imagery makes a private emotion seem alive and dangerous.','The speaker contrasts honesty with a friend and secrecy with a foe. The movement from planting to growth to consequence creates a clear cause-and-effect story.','A short lyric with regular rhyming couplets and a song-like rhythm. Its simple, memorable form contrasts with its dark warning.'],
+      'poem-2':['Animal similes first make the army seem powerful and predatory; later images of lifeless bodies reverse that impression. Religious language presents the defeat as divine intervention.','The poem moves through the army’s arrival, destruction and aftermath. Seasonal imagery changes from a flourishing forest to withered leaves.','A narrative poem in six rhyming quatrains. Its strong, galloping beat echoes the army’s movement.'],
+      'poem-3':['Personification makes the mountain seem alive and purposeful. The shift from confident movement to fearful description shows nature changing the speaker’s state of mind.','The narrative follows the boat journey, then shifts to the memory’s lasting effect. The mountain grows in the speaker’s imagination as fear intensifies.','An autobiographical extract in blank verse. Unrhymed iambic pentameter gives it a reflective, spoken quality.'],
+      'poem-4':['Colloquial speech and hesitant repetition show the speaker struggling to explain why he killed the man. Ordinary details make the enemy seem familiar.','The speaker’s reasoning unfolds in short stanzas. Repeated explanations circle back to the same weak justification, exposing the absurdity of war.','A dramatic monologue in regular, ballad-like quatrains. The steady form contrasts with the speaker’s uncertainty.'],
+      'poem-5':['Natural imagery presents the speaker as innocent and rural, while ownership imagery reveals how the lord treats her. Contrasts expose unequal judgement of the women.','The speaker tells the story retrospectively, moving from seduction to Kate’s marriage and finally to her child. The ending gives the speaker a final claim to power.','A narrative ballad with a regular stanza pattern and rhyme, making the speaker’s story memorable.'],
+      'poem-6':['The “red rope” image links the umbilical cord with the lasting emotional bond. Images of struggle convey both conflict and closeness.','Two stanzas move between the memory of birth and the present relationship, showing change while keeping the central tension in view.','Free verse without a regular rhyme scheme reflects the natural flow of memory and speech.'],
+      'poem-7':['Repetition, alliteration and sound effects make the attack feel forceful. The “valley of Death” allusion makes it seem fatal and almost biblical.','The poem moves through the charge, battle and return. Repeated refrains celebrate the soldiers while reminding us of their losses.','A narrative poem in six numbered stanzas with a marching rhythm and recurring lines suited to public tribute.'],
+      'poem-8':['Personification makes the weather seem like an attacking enemy. Sensory imagery communicates the soldiers’ cold, exhaustion and fear.','The refrain returns at the end of each stanza, creating circular waiting. Repeated stanza patterns suggest time passing without progress.','A lyric war poem with irregular pararhyme. The imperfect rhymes create an unsettled, bleak sound.'],
+      'poem-9':['Domestic details mix with military and natural imagery, showing public war entering private family life. Metaphors communicate grief and anxiety.','The speaker moves through preparing her child, saying goodbye and later searching for him. The ending leaves her alone with her feelings.','A dramatic monologue in free verse. The lack of a fixed rhyme scheme supports the reflective voice.'],
+      'poem-10':['Photography vocabulary connects the workroom with places of conflict. Contrasts between remembered suffering and distant viewers explore emotional detachment.','The poem shifts between the photographer at work, memories of conflict and the audience viewing the pictures. Orderly stanzas contrast with war’s disorder.','A reflective lyric in regular stanzas and a controlled rhyme pattern, suggesting an attempt to impose order on traumatic memories.'],
+      'poem-11':['Punctuation becomes a metaphor for weapons and broken communication. Harsh sounds and fragmented syntax convey danger and confusion.','The poem moves from the riot to the checkpoint. Enjambment and abrupt endings make escape and communication feel blocked.','Free verse with irregular lines and no stable rhyme scheme mirrors political disorder.'],
+      'poem-12':['Rhetorical questions challenge class assumptions. Dialect and everyday examples make social judgement feel personal.','Lists build examples of how people judge class. Repeated questions return the challenge to the listener; the ending asserts pride.','A dramatic monologue in a conversational voice, with a loose, speech-like rhythm.'],
+      'poem-13':['Dialect, direct address and repetition reject racist labels and assert identity. Humour and irony expose prejudice’s illogic.','The title phrase returns as a refrain; its meaning shifts as the speaker describes discrimination and answers back. The poem moves towards self-assertion.','A performance poem with spoken rhythm and refrains, drawing attention to the speaker’s own voice and dialect.'],
+      'poem-14':['Questions about culture and daily life are answered with images of destruction, making war’s human cost concrete. Repetition suggests cultural memory being erased.','The question-and-answer structure contrasts cultural life with its destruction. The change in answers turns curiosity into testimony.','Free verse in two distinct parts with changing voices. The interview-like form becomes increasingly unsettling.'],
+      'poem-15':['Dialect, humour and extended comparisons expose the absurdity of describing mixed identity as incomplete. The speaker challenges the listener directly.','A sequence of challenges and examples leads to a final demand. This gives the speaker control of the exchange.','Free-verse dramatic monologue with irregular lines and no fixed rhyme scheme. Its performance style gives the speaker control of pace and emphasis.']
+    };
+    poems.forEach(p=>{const combined=[...p.querySelectorAll('.point')].find(x=>x.querySelector('h3')?.textContent.startsWith('2. Language'));if(!combined)return;combined.remove();['Language','Structure','Form'].forEach((label,i)=>{const item=document.createElement('div');item.className='point';item.innerHTML='<h3>2.'+String.fromCharCode(97+i)+'. '+label+'</h3><p>'+methods[p.id][i]+'</p>';p.appendChild(item)})});
+    const sources={
+      'poem-1':['Full public-domain text at Poetry Foundation','https://www.poetryfoundation.org/poems/45952/a-poison-tree'],
+      'poem-2':['Full public-domain text at Representative Poetry Online','https://rpo.library.utoronto.ca/content/destruction-sennacherib'],
+      'poem-3':['Full extract in the Pearson anthology PDF','https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/teaching-and-learning-materials/Poetry_Anthology_web_2019_Final.pdf#page=27'],
+      'poem-4':['Full public-domain text at Poetry Foundation','https://www.poetryfoundation.org/poems/44329/the-man-he-killed'],
+      'poem-5':['Full public-domain text in the Pearson anthology PDF','https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/teaching-and-learning-materials/Poetry_Anthology_web_2019_Final.pdf#page=29'],
+      'poem-7':['Full public-domain text at Poetry Foundation','https://www.poetryfoundation.org/poems/45319/the-charge-of-the-light-brigade'],
+      'poem-15':['John Agard performs the poem at Southbank Centre','https://www.southbankcentre.co.uk/venues/national-poetry-library/online-poems/half-caste/']
+    };
+    function setCurrent(p){current=p;document.querySelectorAll('#poem-nav a').forEach(a=>a.classList.toggle('active',a.dataset.target===p.id));document.getElementById('text-title').textContent=p.querySelector('h2').textContent;document.getElementById('text-poet').textContent=p.querySelector('.poet').textContent;renderText()}
+    function renderText(){const box=document.getElementById('text-content');box.replaceChildren();const source=sources[current.id];if(source){const note=document.createElement('div');note.className='text-note';note.textContent=source[0];const link=document.createElement('a');link.className='text-link';link.href=source[1];link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open full poem ↗';box.append(note,link)}else{const note=document.createElement('div');note.className='text-note';note.textContent='This poem is still in copyright, so its full text is not reproduced here. Open your class anthology, then paste your copy below to keep it beside these revision notes. It is saved only in this browser.';const input=document.createElement('textarea');input.className='personal-copy';input.setAttribute('aria-label','Your copy of '+current.querySelector('h2').textContent);input.placeholder='Paste your class copy of the poem here…';const key='conflict-text-'+current.id;input.value=localStorage.getItem(key)||'';input.addEventListener('input',()=>localStorage.setItem(key,input.value));const saved=document.createElement('div');saved.className='save-note';saved.textContent='Saved automatically in this browser.';box.append(note,input,saved)}}
+    function filter(){const q=search.value.trim().toLowerCase();let n=0;poems.forEach(p=>{const show=!q||(p.textContent+' '+p.dataset.search).toLowerCase().includes(q);p.hidden=!show;if(show)n++});count.textContent=n+' of 15 poems';empty.style.display=n?'none':'block'}
+    search.addEventListener('input',filter);filter();
+    const notesTab=document.getElementById('notes-tab'),textTab=document.getElementById('text-tab');function switchMode(next){mode=next;const isNotes=next==='notes';document.getElementById('notes-view').hidden=!isNotes;document.getElementById('text-view').hidden=isNotes;notesTab.classList.toggle('active',isNotes);textTab.classList.toggle('active',!isNotes);notesTab.setAttribute('aria-selected',isNotes);textTab.setAttribute('aria-selected',!isNotes);if(!isNotes){setCurrent(current);document.getElementById('text-view').scrollIntoView({behavior:'smooth',block:'start'})}}notesTab.addEventListener('click',()=>switchMode('notes'));textTab.addEventListener('click',()=>switchMode('text'));
+    const observer=new IntersectionObserver(entries=>{const top=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(top){current=top.target;setCurrent(current)}},{rootMargin:'-15% 0px -65% 0px',threshold:[0,.1,.4]});poems.forEach(p=>observer.observe(p));setCurrent(current);
+  </script>
+  <style>
+    .view-tabs,#text-view{display:none!important}
+    .deep-dive{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.4fr);gap:18px;margin-top:22px;align-items:start}
+    .reading-card,.analysis-card{background:#fbfaf5;border:1px solid var(--line);border-radius:15px;padding:18px}
+    .reading-card{position:sticky;top:16px}.reading-card h3,.analysis-card h3{font-size:1rem;color:var(--green);margin:0 0 10px}
+    .reading-card p,.analysis-card p{margin:8px 0;color:#414a42}.reading-card .anchor{display:block;margin:10px 0;padding:11px 12px;background:#eef2e9;border-left:3px solid var(--orange);border-radius:5px 10px 10px 5px;font:1.02rem/1.5 Georgia,serif;color:#293b30}
+    .reading-card .anchor small{display:block;font: .78rem/1.4 "Segoe UI",system-ui,sans-serif;color:#667269;margin-top:4px}
+    .read-link{display:inline-block;color:var(--green);font-weight:700;margin:8px 0}
+    .reading-card textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fffefb;font: .93rem/1.6 Georgia,serif;color:var(--ink)}
+    .poem-preview{white-space:pre-wrap;max-height:500px;overflow:auto;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font: .92rem/1.85 Georgia,serif;color:#303a32}
+    .anno-row{display:grid;grid-template-columns:minmax(105px,.7fr) minmax(0,2fr);gap:10px;padding:12px 0;border-top:1px solid #e6e9e2}
+    .anno-anchor{font:600 .95rem/1.45 Georgia,serif;color:#304436}.anno-text{font-size:.94rem;color:#414a42}
+    .section-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.11em;color:#778278;font-weight:750;margin:19px 0 5px}
+    .glossary{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.glossary-term{position:relative;border:1px solid #d7e2d6;border-radius:99px;background:#edf3eb;padding:5px 10px;color:#28533f;font-size:.82rem;cursor:help;outline:none}
+    .glossary-term:hover,.glossary-term:focus{background:#dcebdd}
+    .glossary-term::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:220px;padding:9px 10px;border-radius:9px;background:#20352b;color:#fff;font: .76rem/1.4 "Segoe UI",system-ui,sans-serif;box-shadow:0 5px 18px #15241b36;opacity:0;visibility:hidden;pointer-events:none;z-index:8;white-space:normal}
+    .glossary-term:hover::after,.glossary-term:focus::after{opacity:1;visibility:visible}
+    .inline-word{position:relative;background:#fff0cb;border-bottom:1px dotted #a26724;cursor:help}
+    .inline-word::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 5px);width:205px;max-width:65vw;background:#24392e;color:white;border-radius:8px;padding:8px 9px;font: .75rem/1.35 "Segoe UI",system-ui,sans-serif;box-shadow:0 4px 15px #16251c35;opacity:0;visibility:hidden;z-index:10;white-space:normal}
+    .inline-word:hover::after,.inline-word:focus::after{opacity:1;visibility:visible}
+    .compare-box{margin-top:15px;padding:12px 14px;background:#f1eee5;border-radius:11px;font-size:.9rem;color:#465047}
+    .full-poem{white-space:pre-wrap;max-height:640px;overflow:auto;background:#fffefb;border:1px solid #e6e9e2;border-radius:10px;padding:13px;font: .91rem/1.75 Georgia,serif;color:#303a32;margin:10px 0}
+    .full-label{font-size:.78rem;color:#667269;margin:3px 0 8px}
+    .deep-dive,.reading-card,.analysis-card{min-width:0}
+    .full-poem,.poem-preview{max-width:100%;overflow-x:hidden;overflow-wrap:anywhere;word-break:normal}
+    .glossary-term::after,.inline-word::after{position:fixed;left:auto;right:18px;top:38%;bottom:auto;transform:none;width:min(185px,42vw);max-height:84px;overflow:hidden;padding:7px 9px;font-size:.69rem;line-height:1.35;z-index:30}
+    .glossary-term::after,.inline-word::after{display:none!important}
+    #word-tooltip{display:none;position:fixed;z-index:1000;width:min(190px,calc(100vw - 16px));max-height:86px;overflow:hidden;padding:7px 9px;border-radius:8px;background:#24392e;color:#fff;font:.7rem/1.35 "Segoe UI",system-ui,sans-serif;box-shadow:0 4px 15px #16251c45;pointer-events:none}
+    @media(max-width:800px){.deep-dive{grid-template-columns:minmax(0,1fr)}.reading-card{position:relative;top:auto}.anno-row{grid-template-columns:1fr;gap:4px}.glossary-term::after,.inline-word::after{right:10px;top:32%;width:min(175px,58vw);max-height:76px}}
+  </style>
+  <script>
+  (()=>{
+    // The poem text and analysis now live together in each poem's own section.
+    document.querySelector('.view-tabs')?.remove();document.getElementById('text-view').hidden=true;
+    const details={
+      'poem-1':{
+        context:'Blake’s poem is in Songs of Experience, which examines how innocence can be damaged by social rules, hypocrisy and human choices. It turns an emotion that might seem private into a warning about how people treat one another.',
+        lang:[['“I was angry with my friend”','The opening is plain and direct: the speaker can name the feeling and tell the friend about it. The simple sentence makes honesty seem possible.'],['“I told it not”','The short negation marks the turning point. Silence is an active choice, and the contrast with the earlier confession shows why the two conflicts develop differently.'],['The tree and its fruit','The extended metaphor makes anger seem like a plant that can be fed and cultivated. The speaker is responsible for its growth, so the poem warns against nurturing resentment.'],['The bright apple','The attractive image carries danger beneath its surface. This resembles temptation in biblical stories and makes the foe’s desire part of the trap.'],['The final image','The ending is chilling because the speaker reports the outcome calmly. That calm voice can make the hidden violence feel even more disturbing.']],
+        struct:'The poem’s two opening couplets set up a balanced comparison: anger shared with a friend fades, while anger hidden from an enemy grows. The middle traces that growth over time; the ending reveals its consequence. The final couplet resolves the narrative but leaves the moral question open: the speaker sounds pleased, so readers must judge the act.',
+        form:'A short lyric in regular rhyming couplets and a memorable, song-like beat. Its nursery-rhyme simplicity makes the warning easy to remember, while the sinister ending unsettles that simple form.',
+        gloss:[['wrath','General: intense anger. Here: a feeling the speaker first controls by speaking, then cultivates by hiding.'],['deceitful','General: dishonest or misleading. Here: the speaker disguises hostility behind friendly behaviour.'],['foe','General: an enemy. Here: the person toward whom the speaker deliberately nurtures resentment.']],
+        anchors:[['“I told my wrath”','Opening: anger spoken aloud and released.'],['“my wrath did grow”','Contrast: concealed anger becomes stronger.'],['“apple bright”','Middle: temptation disguises danger.'],['“beneath the tree”','Ending: the metaphor turns into a violent consequence.']],
+        link:['Full public-domain poem at Poetry Foundation','https://www.poetryfoundation.org/poems/45952/a-poison-tree'],compare:'Strong links: The Man He Killed (conflict and moral choice); No Problem (anger turned into a response to injustice); Half-caste (speaker confronting an opponent).'
+      },
+      'poem-2':{
+        context:'Byron retells the biblical account of the Assyrian army’s failed attack on Jerusalem. In the poem, a vast army is destroyed in one night, presenting divine power as greater than military strength.',
+        lang:[['Wolf and sheepfold','The opening simile makes the army predatory and its target vulnerable. The apparent confidence of the attack is later reversed.'],['Purple, gold and stars','Rich colour and bright visual imagery make the army and its weapons seem magnificent. This splendour sharpens the contrast with the dead, silent battlefield.'],['Summer leaves / autumn leaves','The seasonal comparison compresses the army’s rise and fall: numerous and flourishing at evening, withered by morning.'],['The Angel of Death','Personification gives death a supernatural agent. Religious imagery interprets the battle as divine judgement rather than a contest won by human skill.'],['Silence and absence','The still tents, lowered weapons and unblown trumpet make the aftermath feel complete. Sound and action disappear from the scene.']],
+        struct:'Six compact quatrains move chronologically from the approaching army to its destruction and the widows’ grief. Repeated comparisons to leaves create a clear before-and-after pattern. The ending broadens from the battlefield to a religious explanation of the event.',
+        form:'A narrative poem with rhyming couplets and a strong, galloping anapaestic rhythm. The quick beat evokes the army’s movement, while the firm end-rhymes give the story the feel of a memorable ballad.',
+        gloss:[['cohorts','General: groups or divisions of soldiers. Here: the organised mass of the Assyrian army.'],['withered','General: dried up or faded. Here: the army’s sudden collapse, compared with autumn leaves.'],['Ashur','General: an ancient Assyrian deity or name for Assyria. Here: connects the army’s defeat to its homeland and grieving families.']],
+        anchors:[['“like the wolf on the fold”','Opening: predatory force and vulnerability.'],['Summer / Autumn leaves','Early-middle: a swift change from power to defeat.'],['Angel of Death','Middle: supernatural cause and personification.'],['widows’ wail','Ending: the human cost of the defeat.']],
+        link:['Full public-domain poem at Representative Poetry Online','https://rpo.library.utoronto.ca/content/destruction-sennacherib'],compare:'Strong links: Charge of the Light Brigade (armies and death); Exposure (war’s suffering); The Prelude (a force greater than humans).'
+      },
+      'poem-3':{
+        context:'This extract comes from Wordsworth’s autobiographical poem The Prelude. It recalls a childhood boat journey on a lake in the Lake District. Romantic poets often presented nature as powerful and spiritually significant.',
+        lang:[['“troubled pleasure”','The paired words hold excitement and unease together. The speaker recognises that taking the boat is wrong even while enjoying it.'],['“like a swan”','The simile initially makes the boat journey seem graceful and controlled. This calm image prepares for the abrupt change in mood.'],['“a huge peak, black and huge”','The repeated adjective enlarges the mountain in the speaker’s perception. Dark colour and repetition make nature seem overwhelming.'],['“with purpose of its own”','Personification makes the mountain seem to choose to follow him. The speaker’s guilty mind interprets nature as a judging presence.'],['“trouble to my dreams”','The memory continues after the physical journey ends. Nature’s power has altered the speaker’s imagination and stayed with him.']],
+        struct:'The extract follows the boat journey in chronological order: the speaker takes the boat, rows confidently, sees the mountain, retreats, then reflects on the memory’s lasting impact. The long description of the peak interrupts the earlier confident movement, making the encounter feel like a turning point.',
+        form:'An autobiographical narrative in blank verse: unrhymed iambic pentameter. The flexible, speech-like lines suit reflection, while the long enjambed sentences carry the reader through the journey and the speaker’s changing thoughts.',
+        gloss:[['stealth','General: secrecy used to avoid being seen. Here: the speaker knows taking the boat without permission is wrong.'],['pinnace','General: a small boat. Here: a poetic, almost magical name that makes the boat feel light and graceful.'],['stole','General: moved quietly or secretly. Here: describes the speaker’s cautious retreat after the mountain frightens him.']],
+        anchors:[['“troubled pleasure”','Opening: mixed excitement and guilt.'],['“like a swan”','Before the turning point: confidence and grace.'],['“huge peak, black and huge”','Turning point: nature overwhelms the speaker.'],['“trouble to my dreams”','Ending: long-lasting psychological effect.']],
+        link:['Full extract in the Pearson anthology PDF','https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/teaching-and-learning-materials/Poetry_Anthology_web_2019_Final.pdf#page=27'],compare:'Strong links: Exposure (nature as a hostile force); The Destruction of Sennacherib (human power overwhelmed); Poppies (memory shaping the present).'
+      },
+      'poem-4':{
+        context:'Hardy wrote in the period of the Boer War. The poem questions the logic of combat by giving a voice to an ordinary soldier rather than a general or politician.',
+        lang:[['“Had he and I but met”','The conditional opening imagines a peaceful meeting that never happened. It makes the men’s hostility seem caused by circumstance, not personal hatred.'],['“off-hand” / “out of work”','Casual, everyday phrases make the dead man sound socially similar to the speaker. Economic hardship may have pushed both into enlistment.'],['“because— / Because”','The pause and repetition expose the speaker’s inability to offer a convincing reason for killing. His explanation breaks down as he speaks.'],['“quaint and curious war”','The alliteration makes the phrase memorable, but “quaint” sounds strangely mild beside the act of shooting. The understatement is ironic.'],['The half-crown','The final everyday detail suggests the men might have helped one another in civilian life. It sharply contrasts with their roles as enemies.']],
+        struct:'The speaker reasons through the event in a sequence of short stanzas. The poem begins with an imagined friendship, explains the killing, then circles back to how they might have behaved in a pub. The circular reasoning shows that no satisfying justification exists.',
+        form:'A dramatic monologue in a conversational, ballad-like form. Regular quatrains and rhyme make the voice sound plain and memorable, but the hesitations and pauses disturb that surface simplicity.',
+        gloss:[['nipperkin','General: a small drink or drinking vessel. Here: suggests an ordinary, friendly meeting in a pub.'],['foe','General: an enemy. Here: the speaker admits this label is the only reason he can give.'],['half-crown','General: an old British coin. Here: a small act of help that contrasts with killing in wartime.']],
+        anchors:[['“Had he and I but met”','Opening: imagines friendship instead of war.'],['“Because— / Because”','Middle: hesitation undermines the justification.'],['“quaint and curious war”','Late poem: ironic understatement.'],['“help to half-a-crown”','Ending: ordinary kindness replaces hostility.']],
+        link:['Full public-domain poem at Poetry Foundation','https://www.poetryfoundation.org/poems/44329/the-man-he-killed'],compare:'Strong links: Charge of the Light Brigade (soldiers and obedience); Exposure (the human cost of war); No Problem (people labelled by society).'
+      },
+      'poem-5':{
+        context:'Rossetti writes in Victorian society, where women’s respectability, sexuality and class strongly affected how they were treated. The poem gives the “fallen” woman a voice and exposes the double standard that judges her more harshly than the man.',
+        lang:[['“cottage maiden”','The opening presents the speaker as modest and connected to rural life. It contrasts with the lord’s wealth and power.'],['“plaything”','The noun reduces the speaker to something owned for another person’s pleasure. It reveals the imbalance in the relationship.'],['“cast me by”','The image suggests the speaker is discarded once the lord chooses Kate. The casual phrasing makes the cruelty sound routine.'],['Dove and “outcast” imagery','The contrast between innocence and social rejection shows how the community defines the speaker after the affair.'],['The son and coronet','The child is both “shame” and “pride” to the speaker. His possible inheritance gives her a form of leverage in a society controlled by men.']],
+        struct:'The speaker recounts her past, addresses Kate directly, then ends by focusing on her son. The shifts move from victimhood towards a more assertive final position. Repeated questions at the beginning challenge why the lord chose her and altered her life.',
+        form:'A dramatic monologue shaped as a narrative ballad. Ballad-like stanzas and regular rhyme make the story accessible, while the speaker’s individual voice challenges the simple moral judgements often associated with ballads.',
+        gloss:[['maiden','General: an unmarried young woman. Here: signals the speaker’s vulnerable social position before the lord approaches her.'],['outcast','General: someone rejected by a group. Here: the label imposed on the speaker, despite the lord sharing responsibility.'],['coronet','General: a small crown worn by a noble. Here: symbolises inherited status and the son’s possible social power.']],
+        anchors:[['“cottage maiden”','Opening: modest background and class difference.'],['“plaything”','Middle: objectification and unequal power.'],['“outcast”','Later: society’s double standard.'],['“shame, my pride”','Ending: the speaker’s mixed feelings become a source of strength.']],
+        link:['Full public-domain poem in the Pearson anthology PDF','https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/teaching-and-learning-materials/Poetry_Anthology_web_2019_Final.pdf#page=29'],compare:'Strong links: The Class Game (class judgement); Poppies (mother-child bond); No Problem and Half-caste (speakers challenging social labels).'
+      },
+      'poem-6':{
+        context:'Clarke presents a recognisable parent-child relationship rather than a battlefield. The conflict is emotional and ordinary: the mother remembers birth while acknowledging that her daughter wants independence.',
+        lang:[['Birth imagery','The central image links the physical umbilical cord with a lasting emotional tie. Its colour suggests blood, life and intensity.'],['Battle vocabulary','Conflict language describes childbirth and the continuing struggle between mother and daughter. This makes family tension powerful without suggesting the relationship lacks love.'],['Clinical setting','The sterile hospital environment contrasts with the intense, living bond described through birth imagery.'],['Pronouns of independence','The daughter’s wish for individuality shows that separation is part of growing up. Shared pronouns still preserve their connection.']],
+        struct:'The first stanza recalls the daughter’s birth and the beginning of their bond; the second returns to a later disagreement. The stanza break can suggest the physical separation of the umbilical cord and the passage of time. The conflict remains unresolved because closeness and independence continue together.',
+        form:'Free verse with no fixed rhyme scheme. The irregular line lengths and enjambment create a natural, intimate flow, like a mother thinking aloud. First-person address makes the poem feel like a direct conversation with Catrin.',
+        gloss:[['umbilical','General: relating to the cord joining a baby to its mother before birth. Here: the physical origin of the poem’s central bond image.'],['confrontation','General: a direct disagreement or challenge. Here: describes both birth and later emotional clashes.'],['separate','General: to move or exist apart. Here: a necessary step as a child develops an independent identity.']],
+        anchors:[['“red rope”','Birth memory: connection is both physical and emotional.'],['“to be two”','Later relationship: independence and identity.']],
+        protected:true,compare:'Strong links: Poppies (parent and child separated); Cousin Kate (motherhood and identity); The Prelude (memory changing the speaker).'
+      },
+      'poem-7':{
+        context:'Tennyson was Poet Laureate when he wrote about the 1854 Charge at Balaclava in the Crimean War. The Light Brigade rode into the wrong artillery valley after a mistaken order. The poem both honours the soldiers and preserves the fact that someone blundered.',
+        lang:[['“valley of Death”','A biblical allusion makes the battlefield feel like a passage into death. It also gives the charge a solemn, heroic tone.'],['“Someone had blundered”','The vague pronoun avoids naming the person responsible. It acknowledges military failure while shifting attention back to the soldiers.'],['Cannon repetition','Repeated references to cannon on every side surround the reader with danger and create a trapped feeling.'],['“jaws” and “mouth” imagery','The battlefield becomes a monster consuming the soldiers. This makes the cost of the charge vivid and frightening.'],['“Honour”','The final imperative tells readers how to remember the soldiers: with respect for their courage, even though the order was flawed.']],
+        struct:'Six numbered stanzas follow the charge, the attack, the return and the later act of remembrance. Repeated refrains create a cycle of movement and loss. The final stanza turns from narrative into a direct public tribute.',
+        form:'A narrative poem with a strong dactylic gallop, repeated lines and changing line lengths. Its sound imitates horses and military momentum, making it effective when read aloud.',
+        gloss:[['blundered','General: made a serious mistake. Here: the order that sent the brigade into the wrong valley.'],['sundered','General: split or torn apart. Here: suggests the destructive force of the battle.'],['brigade','General: a military unit. Here: the group of cavalry soldiers whose courage is being remembered.']],
+        anchors:[['“Someone had blundered”','Early stanza: recognises the command failure.'],['“Cannon to right … left … front”','Battle section: repetition surrounds the soldiers.'],['“jaws of Death”','Battle section: personification makes the landscape consume them.'],['“Honour the charge”','Ending: public instruction to remember the soldiers.']],
+        link:['Full public-domain poem at Poetry Foundation','https://www.poetryfoundation.org/poems/45319/the-charge-of-the-light-brigade'],compare:'Strong links: Exposure (soldiers’ suffering); The Man He Killed (ordinary soldiers and war); The Destruction of Sennacherib (military defeat).'
+      },
+      'poem-8':{
+        context:'Owen served in the First World War and wrote from the perspective of soldiers at the front. The poem challenges a glamorous picture of battle by focusing on cold, waiting, fear and exhaustion.',
+        lang:[['The repeated refrain','Its short, final sound returns after descriptions of danger, conveying frustration and hopelessness as the soldiers wait.'],['The wind and weather','Personification makes nature seem to attack the soldiers. The environment becomes an enemy that cannot be fought in the usual way.'],['Cold sensory detail','Harsh consonants and icy imagery make the weather feel physically painful; human-like cruelty is assigned to the climate.'],['Dreams and home','Images of sleep and home bring comfort, but also highlight how far the soldiers are from safety. Their minds move between the battlefield and ordinary life.']],
+        struct:'Eight stanzas return to the same refrain, creating a circular structure in which the soldiers seem unable to move forward. Repeated questions and recurring images make time feel stalled. The ending offers no clear rescue, reinforcing futility.',
+        form:'A lyric war poem with a recurring pararhyme pattern. Near-rhymes sound unresolved, matching the soldiers’ uncertainty and the poem’s bleak mood. The refrain gives the poem a repetitive, almost exhausted pulse.',
+        gloss:[['merciless','General: showing no pity. Here: makes the wind seem cruel and hostile.'],['pararhyme','General: rhyme where consonants match but vowel sounds differ. Here: produces a strained, incomplete sound.'],['exposure','General: being left unprotected. Here: means physical exposure to weather and the soldiers’ vulnerability to war.']],
+        anchors:[['“But nothing happens”','Refrain: paralysis and futility.'],['“iced east winds”','Opening: hostile weather attacks the soldiers.'],['Home dreams','Middle: contrast between longing and current danger.']],
+        protected:true,compare:'Strong links: The Charge of the Light Brigade (war and soldiers); The Prelude (nature’s power); Poppies and War Photographer (emotional consequences).'
+      },
+      'poem-9':{
+        context:'Weir focuses on a mother’s experience of a child leaving for war. The poem connects domestic life with remembrance, showing that conflict reaches people who are not fighting.',
+        lang:[['The mother’s self-reassurance','The speaker tries to steady herself. The word choice suggests that saying goodbye requires courage, even outside the battlefield.'],['Clothing and sewing','The mother’s careful acts are forms of care and preparation. Small domestic gestures carry the weight of a difficult farewell.'],['Poppies and remembrance','The flower links the child’s departure to public rituals of remembering the dead, while remaining a personal object in the mother’s memory.'],['Bird and flight imagery','Images of movement suggest the child’s departure and the mother’s inability to keep him close. The natural image can hold both freedom and loss.']],
+        struct:'The speaker moves through memories of preparing for the departure, the goodbye, then an imagined search for the child. This sequence makes the poem feel like a mind revisiting a painful event. The ending leaves grief unresolved.',
+        form:'A dramatic monologue in free verse. The flexible form follows the mother’s associations and changing emotions; enjambment creates a flowing, intimate voice.',
+        gloss:[['lapel','General: the folded part of a jacket near the collar. Here: a place where a poppy can be pinned, connecting a small personal action to remembrance.'],['ornamental','General: decorative. Here: contrasts careful domestic detail with the serious emotional meaning of the farewell.'],['grief','General: deep sorrow after loss. Here: the mother’s continuing emotional response to separation and possible death.']],
+        anchors:[['“I was brave”','Goodbye: courage is needed by the parent too.'],['Sewing / clothing details','Opening: love shown through ordinary care.'],['Poppy image','Throughout: personal farewell connects to collective remembrance.']],
+        protected:true,compare:'Strong links: Catrin (parent-child bond); War Photographer (memory and conflict); Cousin Kate (a mother’s relationship with her child).'
+      },
+      'poem-10':{
+        context:'This is Carole Satyamurti’s poem, not the similarly titled poem by Carol Ann Duffy. It considers the work of a photographer who records conflict and the distance between those images and a comfortable audience.',
+        lang:[['Alliteration in the opening image','The sound links photographic material with human pain. Suffering is recorded physically, but may not be understood by viewers.'],['Developing photographs','The technical process contrasts orderly work with traumatic scenes. It also suggests images reveal what was previously hidden.'],['The audience','References to people viewing photographs invite readers to question how quickly distant suffering is forgotten. Looking is not necessarily the same as responding.'],['Control and order','Careful framing and arrangement imply the photographer tries to control the image, while the reality of conflict resists neat presentation.']],
+        struct:'The poem alternates between the photographer’s work and the events being recorded. This movement links present routine with remembered danger. A controlled stanza pattern can be contrasted with the unpredictable subject matter.',
+        form:'A reflective poem with regular stanza organisation and a restrained voice. That control can suggest professionalism, but also the emotional distance needed to keep working.',
+        gloss:[['spool','General: a reel holding film or thread. Here: photographic film carrying images of conflict.'],['frame','General: a border or structure around an image. Here: both the camera’s crop and the limits of what an audience sees.'],['detachment','General: emotional distance. Here: a possible response to repeated exposure to suffering.']],
+        anchors:[['“spools of suffering”','Opening image: photographs carry recorded pain.'],['Darkroom process','Middle: turning scenes into images.'],['Audience response','Ending movement: questions whether viewers truly engage.']],
+        protected:true,compare:'Strong links: Poppies (effects beyond the battlefield); Exposure (wartime suffering); What Were They Like? (how people witness distant conflict).'
+      },
+      'poem-11':{
+        context:'Carson grew up in Belfast during the Troubles, a period of political conflict in Northern Ireland. The speaker is caught in a riot and then stopped at a security checkpoint.',
+        lang:[['The title “Belfast Confetti”','“Confetti” normally suggests celebration; here it becomes debris from violence. The contrast makes the title unsettling.'],['Punctuation as shrapnel','Commas, full stops and other marks become images of projectiles. The metaphor makes language itself seem caught in the violence.'],['“dead end”','The phrase can mean a blocked route and an impossible problem. It captures the speaker’s physical and mental entrapment.'],['Questions at the checkpoint','The rapid questions suggest authority and interrogation. The speaker’s difficulty responding shows how violence disrupts ordinary communication.']],
+        struct:'The poem shifts from the chaos of the riot to the present-tense checkpoint encounter. Enjambment and broken lines interrupt movement. The ending does not resolve the situation, leaving the speaker trapped in confusion.',
+        form:'Free verse with irregular line lengths, fragmented syntax and no stable rhyme scheme. The form reflects a city and a speaker whose sense of order has broken down.',
+        gloss:[['confetti','General: small pieces of coloured paper thrown at celebrations. Here: fragments of debris from an explosion or riot.'],['shrapnel','General: fragments thrown out by an exploding shell. Here: a comparison for punctuation and scattered language.'],['fusillade','General: a rapid series of shots or questions. Here: makes the checkpoint questioning feel like an attack.']],
+        anchors:[['“Belfast Confetti”','Title: celebration language clashes with violent debris.'],['Punctuation fragments','Riot: language and weapons overlap.'],['“dead end”','Checkpoint: both literal and emotional blockage.']],
+        protected:true,compare:'Strong links: The Class Game and No Problem (social conflict); Exposure (being trapped); Half-caste (language as resistance).'
+      },
+      'poem-12':{
+        context:'Casey presents class as a source of everyday judgement. The speaker challenges the listener to recognise how accents, clothes, jobs and habits are used to sort people into social groups.',
+        lang:[['Rhetorical question','The recurring challenge forces the listener to examine their own assumptions instead of allowing them to remain unspoken.'],['Lists of clues','Accumulated details show how small signs become social labels. The list can sound humorous, but it exposes real prejudice.'],['Dialect and voice','The speaker’s colloquial voice resists the idea that a prestigious accent is the only proper way to speak. The voice itself becomes a statement of identity.'],['Pride at the ending','The poem turns from being judged to affirming the speaker’s background. That change makes the final tone more confident.']],
+        struct:'The poem builds through examples and repeated questions, almost like a debate. Each return to the central question renews the challenge. The ending provides a clear answer through self-acceptance and pride.',
+        form:'A dramatic monologue in a conversational, performance-like voice. Its loose rhythm resembles speech, making it sound as if the speaker is addressing a real person directly.',
+        gloss:[['class','General: a social group often linked to income, work and education. Here: a label people use to judge the speaker.'],['accent','General: a characteristic way of pronouncing words. Here: a social clue unfairly treated as evidence of status.'],['stereotype','General: a fixed, simplified belief about a group. Here: the assumptions the speaker exposes and resists.']],
+        anchors:[['Recurring question','Throughout: turns the audience into someone being challenged.'],['Everyday examples','Middle: reveal how class judgements operate.'],['Pride in background','Ending: reclaims identity from judgement.']],
+        protected:true,compare:'Strong links: No Problem and Half-caste (identity and prejudice); Cousin Kate (class and social power); Belfast Confetti (social conflict).'
+      },
+      'poem-13':{
+        context:'Zephaniah was a British Jamaican poet and outspoken critic of racism. The poem gives the speaker a chance to reject racist blame and define himself on his own terms.',
+        lang:[['The speaker’s direct refusal','The statement turns the accusation back on people who discriminate. The non-standard spelling represents the speaker’s voice rather than a failure to communicate.'],['Repetition','The title phrase returns like a refrain. Repetition makes the speaker’s refusal memorable and increasingly confident.'],['Direct address','The speaker talks to the people judging him, creating confrontation rather than quiet acceptance.'],['Humour and irony','Comic phrasing exposes the absurdity of racist assumptions. Humour becomes a way of challenging power.']],
+        struct:'The poem begins with a clear refusal, gives examples of discrimination, then strengthens the speaker’s self-definition. Repeated phrases hold the parts together and make the poem effective in performance.',
+        form:'A performance poem with a rhythmic spoken voice, repetition and dialect. Its sound matters: the reader can hear the speaker claim authority and challenge expectations about language.',
+        gloss:[['discrimination','General: unfair treatment based on identity or group. Here: the behaviour the speaker experiences and exposes.'],['dialect','General: a regional or social form of a language. Here: an expressive voice that challenges ideas about “proper” speech.'],['refrain','General: a repeated line or phrase. Here: makes the speaker’s rejection of blame emphatic.']],
+        anchors:[['“not de problem”','Opening refrain: rejects blame.'],['Examples of prejudice','Middle: show the social effects of racism.'],['Repeated assertion','Ending movement: identity becomes self-defined.']],
+        protected:true,compare:'Strong links: Half-caste (racism and voice); The Class Game (social labels); Belfast Confetti (language and conflict).'
+      },
+      'poem-14':{
+        context:'Levertov wrote in response to the Vietnam War. The poem imagines questions asked after a culture has been devastated, so readers confront what war destroys beyond buildings and lives.',
+        lang:[['Questions about daily life','The opening asks about art, customs and ordinary experiences. These questions make the people feel real rather than reducing them to statistics.'],['Repeated passive statement','The repeated wording suggests that culture and memory have been erased. The passive construction leaves unclear who is responsible, intensifying the sense of loss.'],['Formal address','The respectful title makes the exchange sound like an interview or official inquiry. It can also suggest distance between the questioner and the people being discussed.'],['Natural imagery','Flowers, rice and water evoke a living culture connected to land. Their loss makes war’s destruction seem comprehensive.']],
+        struct:'The first section asks a series of questions; the second answers them with images of death and erasure. The shift from curiosity to devastation gives the poem its force. Repetition near the end makes forgetting itself a central subject.',
+        form:'Free verse arranged as a question-and-answer exchange. The voices feel restrained and report-like, which contrasts with the emotional horror of the answers.',
+        gloss:[['reverence','General: deep respect or admiration. Here: asks whether the people had traditions that honoured nature.'],['paddies','General: flooded fields used for growing rice. Here: represent everyday Vietnamese life and its connection to the land.'],['passive voice','General: a sentence structure where the receiver of an action is foregrounded. Here: can make the destruction sound impersonal and hide the agent.']],
+        anchors:[['Questions about customs','Opening: establishes a rich culture.'],['“It is not remembered”','Answer section: cultural memory is lost.'],['Rice and water imagery','Later: ordinary life before and after destruction.']],
+        protected:true,compare:'Strong links: War Photographer (witnessing distant suffering); Exposure (war’s human cost); Half-caste (identity and cultural voice).'
+      },
+      'poem-15':{
+        context:'Agard challenges the racist label applied to people of mixed heritage. His speaker confronts the listener and uses humour to expose the word’s faulty logic and the prejudice behind it.',
+        lang:[['“explain yuself”','The demand reverses the expected power relationship: the speaker makes the listener justify their language.'],['Art and music comparisons','Examples involving mixed colours or sounds show that mixture can create something complete and beautiful. They make the label’s logic appear absurd.'],['Dialect and spelling','The written voice represents Caribbean speech and rejects the idea that standard English is the only authoritative form.'],['“other half” idea','The poem’s ending withholds a simple resolution and invites the listener to reflect on what they have failed to understand.']],
+        struct:'The poem moves through a series of challenges, examples and demands. Repetition gives it a debating rhythm, while the ending leaves a direct task for the listener rather than a neat conclusion.',
+        form:'A dramatic monologue designed for performance. Free verse, irregular line lengths, dialect and direct address let Agard control pace, humour and emphasis.',
+        gloss:[['half-caste','General: an outdated and offensive label for someone of mixed heritage. Here: the term Agard challenges as illogical and demeaning.'],['Creole','General: a language variety formed through contact between languages. Here: helps describe the cultural and linguistic background represented by Agard’s voice.'],['irony','General: a contrast between what is said and what is meant or implied. Here: humour exposes the prejudice hidden inside the label.']],
+        anchors:[['“explain yuself”','Opening: makes the listener answer for their words.'],['Mixed-art examples','Middle: show mixture as complete, not partial.'],['Final demand','Ending: leaves responsibility with the audience.']],
+        protected:true,link:['John Agard performs the poem at Southbank Centre','https://www.southbankcentre.co.uk/venues/national-poetry-library/online-poems/half-caste/'],compare:'Strong links: No Problem (racism and self-definition); The Class Game (labels and social judgement); What Were They Like? (culture and identity).'
+      }
+    };
+    const messageContext={
+      'poem-1':{message:'Blake argues that anger dealt with honestly can fade, but anger hidden and carefully nurtured can become destructive. The speaker is not simply a victim: the gardening metaphor makes him responsible for feeding his resentment, and the satisfied ending leaves readers questioning his morality.',context:'The poem appears in Songs of Experience (1794), a collection in which Blake examines how experience can corrupt people and institutions. Its simple, song-like style draws on familiar nursery rhymes, while the biblical garden and fruit imagery gives the warning a moral, almost parable-like quality.'},
+      'poem-2':{message:'Byron presents military strength as temporary and human beings as powerless against divine force. The destruction is sudden, but the poem also remembers the dead soldiers and grieving families left behind.',context:'Published in 1815 in Hebrew Melodies, Byron’s poem retells a biblical account of the Assyrian siege of Jerusalem. Its religious viewpoint reflects the story’s scriptural source; Byron reshapes that account into a fast, dramatic narrative.'},
+      'poem-3':{message:'Wordsworth shows that nature is more powerful than human confidence or control. The mountain encounter changes the speaker: fear and guilt remain in his memory long after he has left the lake.',context:'The extract comes from The Prelude, Wordsworth’s autobiographical poem about the growth of his mind. It recalls a childhood boat journey in the Lake District. As a Romantic poet, Wordsworth often presents nature as powerful and capable of shaping a person’s emotions and imagination.'},
+      'poem-4':{message:'Hardy questions why ordinary people kill strangers in war when, in another situation, they might have treated one another as friends. The speaker’s uncertain explanations expose how weak the logic of “enemy” can be.',context:'The poem was published around the end of the Boer War, when Britain was involved in a distant conflict. Hardy gives the story to an ordinary soldier rather than a leader, keeping attention on the individual human cost of political decisions.'},
+      'poem-5':{message:'Rossetti exposes a double standard: the man with power escapes blame while two women are judged differently by society. The speaker begins hurt and rejected, but her final focus on her son gives her a source of pride and possible social leverage.',context:'Written in Victorian England, the poem reflects a society that closely judged women’s sexual behaviour and respectability. A woman who became pregnant outside marriage could face severe stigma, while a wealthy man often kept his status. Rossetti gives the rejected woman a voice to challenge that imbalance.'},
+      'poem-6':{message:'Clarke presents love and conflict as able to exist in the same parent-child relationship. A child’s need to become independent can feel like separation, but the poem suggests the bond remains powerful.',context:'The poem focuses on a mother remembering her daughter’s birth while thinking about their later disagreements. Rather than presenting conflict as a battle with a winner, Clarke shows it as part of a continuing relationship between two people trying to become themselves.'},
+      'poem-7':{message:'Tennyson honours the soldiers’ courage and obedience, while preserving the fact that a serious mistake sent them into danger. The poem invites admiration for the soldiers without completely hiding the failure of command.',context:'The poem responds to the 1854 Charge of the Light Brigade at Balaclava in the Crimean War. A mistaken order sent British cavalry into heavy Russian artillery fire. Tennyson was Poet Laureate, so the poem also acts as a public tribute to the soldiers.'},
+      'poem-8':{message:'Owen challenges heroic pictures of war by showing soldiers worn down by cold, fear and endless waiting. The repeated lack of progress makes their suffering seem futile and their situation almost inescapable.',context:'Owen served in the First World War and wrote from knowledge of life at the front. The poem focuses on soldiers exposed to severe weather and danger, reflecting his wider challenge to patriotic writing that made war seem glorious.'},
+      'poem-9':{message:'Weir shows that conflict affects families as well as the people who fight. The mother’s memories reveal love, fear and grief, while the poem leaves the child’s fate unstated so the uncertainty remains with the reader.',context:'The poem centres on a mother’s experience of a child leaving for military service. The poppy connects a private family goodbye with public remembrance ceremonies. Its domestic setting helps show how war enters ordinary homes and memories.'},
+      'poem-10':{message:'Satyamurti explores the emotional burden of recording suffering and the distance between people living through conflict and readers who view it from safety. The poem asks whether looking at an image is enough to make an audience understand or respond.',context:'War photography brings images from conflicts into newspapers and homes far from the fighting. The poem considers both the photographer’s act of witnessing and the audience’s brief encounter with the images. This is Carole Satyamurti’s poem, not Carol Ann Duffy’s poem with the same title.'},
+      'poem-11':{message:'Carson presents political violence as something that disrupts daily life, movement and communication. The speaker is physically stopped and mentally overwhelmed, and the unresolved ending suggests the conflict has no easy exit.',context:'Carson grew up in Belfast during the Troubles, a long period of political and sectarian conflict in Northern Ireland. The poem draws on the experience of a riot and a security checkpoint, showing the fear and confusion experienced by civilians.'},
+      'poem-12':{message:'Casey challenges the idea that speech, clothing or habits reveal someone’s worth. The speaker exposes how class labels divide people, then finishes by asserting pride in her background.',context:'The poem presents class as an everyday social judgement rather than an abstract idea. The speaker addresses someone who seems to use ordinary details—such as accent and lifestyle—as clues for deciding which group a person belongs to.'},
+      'poem-13':{message:'Zephaniah rejects the claim that the person experiencing racism is the problem. The speaker turns blame back on prejudice and insists on defining himself rather than accepting the identity imposed by others.',context:'Zephaniah was a British Jamaican poet whose work often confronts racism and social injustice. The poem uses a spoken voice and Jamaican-influenced dialect to challenge both racist treatment and the assumption that only standard English is legitimate.'},
+      'poem-14':{message:'Levertov shows that war destroys culture, memory and ordinary ways of life as well as people and buildings. The questions make readers consider what is lost when a community is devastated.',context:'Written in response to the Vietnam War, the poem imagines questions asked about Vietnamese culture after immense destruction. Its two voices create distance between the person asking and the people whose lives and traditions are being described.'},
+      'poem-15':{message:'Agard challenges the idea that mixed heritage makes someone incomplete. The speaker uses questions, examples and humour to expose the label’s faulty logic and make the listener reconsider their prejudice.',context:'Agard was born in Guyana and later lived in Britain. The poem confronts a racist term used to describe people of mixed heritage, while its Caribbean-influenced speech challenges assumptions about race, identity and “proper” English.'}
+    };
+    const languageNotes={
+      'poem-1':[['Noun: “wrath”','“Wrath” is stronger than everyday annoyance: it suggests intense, almost biblical anger. Blake treats the emotion as something the speaker can either release or deliberately feed.'],['Verb: “water”','The gardening verb makes resentment seem cultivated rather than accidental. The speaker actively keeps it alive, so the metaphor assigns him responsibility for what follows.'],['Adjective: “deceitful”','This adjective makes the speaker’s friendly appearance seem false. It suggests that hiding anger can damage trust as well as the target of that anger.'],['Image: “apple bright”','The attractive adjective “bright” makes the fruit tempting, but the reader knows the tree grew from hostility. The contrast suggests danger can be disguised as something desirable.']],
+      'poem-2':[['Simile: “wolf on the fold”','The noun “wolf” makes the army sound predatory; “fold” suggests vulnerable sheep. The comparison creates an immediate imbalance of power before the army itself is defeated.'],['Adjectives: “purple and gold”','These rich colours imply wealth, rank and splendour. Their brightness makes the later images of death and stillness feel like a sudden reversal.'],['Verb: “withered”','This verb usually describes plants drying and dying. Applied to an army, it makes thousands of soldiers seem as fragile as leaves and compresses their defeat into a single night.'],['Personification: “Angel of Death”','The capitalised figure gives death a supernatural presence. It makes the victory seem divinely controlled rather than achieved by ordinary military force.']],
+      'poem-3':[['Oxymoron: “troubled pleasure”','The adjective “troubled” unsettles the noun “pleasure”. Together they show the speaker enjoys the forbidden journey while already sensing guilt, foreshadowing the fear to come.'],['Simile: “like a swan”','The graceful bird image makes the boat seem elegant and under control. That calm comparison heightens the shock when the mountain suddenly dominates the scene.'],['Repetition: “huge … huge”','Repeating the adjective enlarges the mountain in the speaker’s perception. The word’s blunt force makes nature seem impossible to measure or master.'],['Verb: “strode”','This purposeful walking verb gives the mountain a giant’s movement. Personification turns a landscape into an apparent pursuer and externalises the boy’s fear and guilt.']],
+      'poem-4':[['Conditional phrase: “Had he and I but met”','The conditional opening imagines a different situation. It implies that the men’s hostility is created by circumstances of war, not by anything they personally know about each other.'],['Repetition: “Because— / Because”','The repeated conjunction and dash make the speaker hesitate. His syntax breaks down as he tries to justify the killing, revealing that he cannot produce a convincing reason.'],['Adjective: “quaint”','“Quaint” usually means oddly old-fashioned or charming. Its mildness is disturbing beside the act of killing, creating irony and making the speaker’s explanation sound inadequate.'],['Colloquial phrase: “out of work”','The everyday phrase presents the enemy as an ordinary person facing hardship. It suggests economic pressure, rather than hatred, may have led both men towards enlistment.']],
+      'poem-5':[['Noun: “plaything”','The noun reduces the speaker to an object for the lord’s amusement. It exposes the unequal power in their relationship and the way he treats her as disposable.'],['Verb: “lured”','This verb suggests attraction mixed with deception: the lord draws the speaker in with promises or praise. It makes her seduction sound less like an equal choice.'],['Contrast: “outcast” / “gold”','The social label “outcast” places the speaker outside respectability, while “gold” associates Kate with wealth and acceptance. The contrast exposes how status shapes the women’s treatment.'],['Paradox: “shame, my pride”','The conflicting nouns reveal the speaker’s mixed feelings about her son. Society may treat his birth as shameful, but motherhood gives her love and a possible claim to status.']],
+      'poem-6':[['Noun: “rope”','A rope can bind or connect. Here the image makes the physical umbilical cord stand for an emotional bond that joins mother and daughter even as they struggle for independence.'],['Adjective: “fierce”','This intense adjective gives childbirth and family disagreement the force of battle. It shows the strength of the conflict without suggesting that the mother’s love has disappeared.'],['Pronoun: “we”','The shared pronoun places mother and daughter on the same side of the relationship, even during disagreement. It complicates any idea that one person simply wins.'],['Verb: “be” in the wish for two identities','The simple verb expresses a basic need to exist as separate people. The idea is not rejection but the daughter’s developing independence.']],
+      'poem-7':[['Noun: “valley”','A valley is a real landscape, but the biblical allusion to the “valley of Death” turns it into a symbolic route towards danger. The repeated phrase makes the soldiers’ fate feel inescapable.'],['Verb: “blundered”','This verb plainly admits a serious mistake. Its vague subject avoids naming the commander, so responsibility is acknowledged but partly obscured.'],['Repetition: “Cannon to right … left … front”','Repeating “Cannon” surrounds the soldiers with fire from every direction. The pattern traps them in sound and makes their courage seem both impressive and futile.'],['Imperative: “Honour”','The command directly instructs the audience how to remember the cavalry. It shifts the poem from describing battle to creating a public tribute.']],
+      'poem-8':[['Verb: “happens”','The ordinary verb makes the refrain sound almost flat. After descriptions of danger, that flatness conveys stalled time: the soldiers endure suffering but make no progress.'],['Adjective: “iced”','This adjective makes the cold feel physical and penetrating. It also contributes to the poem’s harsh sound, helping nature seem like an attacking force.'],['Personification: the weather as an enemy','The winds are described as if they can choose to attack. This makes the environment feel cruel and shows the soldiers have little control over their suffering.'],['Pararhyme','Near-rhymes sound close but unresolved. Owen uses this unsettled sound to echo the soldiers’ exhaustion, uncertainty and lack of closure.']],
+      'poem-9':[['Adjective: “brave”','The adjective suggests courage, but the speaker needs to apply it to herself during an ordinary goodbye. It shows that families also face emotional trials created by war.'],['Domestic verbs: preparing and pinning','Careful actions such as dressing and pinning show love through practical gestures. Their small scale contrasts with the public scale of military conflict.'],['Poppy symbol','The flower links an individual family memory with national remembrance. Its double meaning allows the poem to move between private grief and public ritual.'],['Bird imagery','The bird’s movement suggests departure and freedom, while the mother remains behind. The image holds affection and helplessness together.']],
+      'poem-10':[['Noun: “spools”','A spool is a container for something wound into a reel. It makes the photographs seem stored and organised, contrasting with the disorder of the events they record.'],['Alliteration: “spools of suffering”','The repeated initial sound links the photographer’s equipment with human pain. It makes suffering feel physically recorded, while leaving open whether viewers truly understand it.'],['Photography vocabulary','Words connected with developing, framing and images create a technical register. That controlled process contrasts with violent memories and raises questions about how reality is selected for an audience.'],['Contrast in tone','The poem’s measured voice can suggest professional control, but it may also reveal emotional distance. Satyamurti invites readers to consider the cost of repeatedly witnessing suffering.']],
+      'poem-11':[['Title noun: “confetti”','Confetti normally suggests celebration. Placed beside Belfast’s political violence, the noun becomes ironic: fragments in the air suggest debris rather than a party.'],['Punctuation imagery','Commas and other marks become images of projectiles. Carson makes the language of writing resemble the weapons of a riot, suggesting communication itself is damaged.'],['Noun: “dead end”','The phrase names a blocked route and also suggests a problem with no solution. It captures both the speaker’s physical entrapment and the wider political stalemate.'],['Interrogative sentences','Questions from security forces create pressure and authority. The speaker’s confusion shows how violence can make ordinary communication difficult.']],
+      'poem-12':[['Rhetorical question','The repeated question is not a request for information; it challenges the listener to explain their judgement. It puts the person making assumptions on the defensive.'],['Nouns linked to class','Everyday details about speech, clothes and habits become social labels. Casey shows how small observations can be used to stereotype an entire person.'],['Dialect and colloquial vocabulary','The speaker’s informal voice asserts its own legitimacy. Casey challenges the assumption that a middle-class accent is the only intelligent or respectable way to speak.'],['Adjective: “proud”','The confident adjective changes the tone from being examined by others to defining herself. It makes the ending an act of self-respect.']],
+      'poem-13':[['Noun: “problem”','The noun is usually used to blame or identify something needing correction. By rejecting that label, the speaker places responsibility on racism rather than on his identity.'],['Refrain','The repeated title idea becomes a firm response to prejudice. Each return strengthens the speaker’s confidence and makes the poem memorable when performed.'],['Dialect spelling','The written dialect represents a distinctive spoken voice. It challenges the idea that one standard form of English has greater authority or intelligence.'],['Direct address','Speaking to the people who judge him turns the poem into a confrontation. The audience cannot remain a distant observer; they are asked to examine their own behaviour.']],
+      'poem-14':[['Verb: “remembered”','The verb makes memory central to cultural survival. Its passive construction hides who has forgotten or caused the forgetting, which can make the loss feel widespread and irreversible.'],['Question form','The opening questions ask about art, customs and ordinary life. Their specific curiosity treats Vietnamese people as a culture with its own traditions, not merely as victims of war.'],['Formal address: “Sir”','The polite address creates the sound of an official interview. Its distance contrasts with the intimate details of the lives being described.'],['Natural imagery','Images of flowers, rice and water associate culture with land and daily routine. Their destruction suggests war damages a whole way of life, not only buildings.']],
+      'poem-15':[['Imperative verb: “explain”','The command reverses the expected power relationship: the speaker demands that the listener justify the label. It makes the person using the word accountable.'],['Wordplay and analogy','Examples drawn from art, music and weather test the label’s logic. Their absurd results expose the prejudice behind treating mixed identity as a fraction.'],['Dialect and pronunciation','Caribbean-influenced spelling puts the speaker’s voice at the centre. It resists the idea that standard English is the only form that deserves authority.'],['Rhetorical questions','The questions sound playful but are challenging. They guide the listener towards recognising the term’s inconsistency without letting them avoid the issue.']]
+    };
+    const publicFull={
+      'poem-1':`I was angry with my friend;
+I told my wrath, my wrath did end.
+I was angry with my foe:
+I told it not, my wrath did grow.
+
+And I waterd it in fears,
+Night & morning with my tears:
+And I sunned it with smiles,
+And with soft deceitful wiles.
+
+And it grew both day and night.
+Till it bore an apple bright.
+And my foe beheld it shine,
+And he knew that it was mine.
+
+And into my garden stole,
+When the night had veild the pole;
+In the morning glad I see;
+My foe outstretched beneath the tree.`,
+      'poem-2':`The Assyrian came down like the wolf on the fold,
+And his cohorts were gleaming in purple and gold;
+And the sheen of their spears was like stars on the sea,
+When the blue wave rolls nightly on deep Galilee.
+
+Like the leaves of the forest when Summer is green,
+That host with their banners at sunset were seen:
+Like the leaves of the forest when Autumn hath blown,
+That host on the morrow lay withered and strown.
+
+For the Angel of Death spread his wings on the blast,
+And breathed in the face of the foe as he passed;
+And the eyes of the sleepers waxed deadly and chill,
+And their hearts but once heaved, and for ever grew still!
+
+And there lay the steed with his nostril all wide,
+But through it there rolled not the breath of his pride;
+And the foam of his gasping lay white on the turf,
+And cold as the spray of the rock-beating surf.
+
+And there lay the rider distorted and pale,
+With the dew on his brow, and the rust on his mail;
+And the tents were all silent, the banners alone,
+The lances unlifted, the trumpet unblown.
+
+And the widows of Ashur are loud in their wail,
+And the idols are broke in the temple of Baal;
+And the might of the Gentile, unsmote by the sword,
+Hath melted like snow in the glance of the Lord!`,
+      'poem-3':`One summer evening (led by her) I found
+A little boat tied to a willow tree
+Within a rocky cove, its usual home.
+Straight I unloosed her chain, and stepping in
+Pushed from the shore. It was an act of stealth
+And troubled pleasure, nor without the voice
+Of mountain-echoes did my boat move on;
+Leaving behind her still, on either side,
+Small circles glittering idly in the moon,
+Until they melted all into one track
+Of sparkling light. But now, like one who rows,
+Proud of his skill, to reach a chosen point
+With an unswerving line, I fixed my view
+Upon the summit of a craggy ridge,
+The horizon’s utmost boundary; far above
+Was nothing but the stars and the grey sky.
+She was an elfin pinnace; lustily
+I dipped my oars into the silent lake,
+And, as I rose upon the stroke, my boat
+Went heaving through the water like a swan;
+When, from behind that craggy steep till then
+The horizon’s bound, a huge peak, black and huge,
+As if with voluntary power instinct,
+Upreared its head. I struck and struck again,
+And growing still in stature the grim shape
+Towered up between me and the stars, and still,
+For so it seemed, with purpose of its own
+And measured motion like a living thing,
+Strode after me. With trembling oars I turned,
+And through the silent water stole my way
+Back to the covert of the willow tree;
+There in her mooring-place I left my bark, –
+And through the meadows homeward went, in grave
+And serious mood; but after I had seen
+That spectacle, for many days, my brain
+Worked with a dim and undetermined sense
+Of unknown modes of being; o’er my thoughts
+There hung a darkness, call it solitude
+Or blank desertion. No familiar shapes
+Remained, no pleasant images of trees,
+Of sea or sky, no colours of green fields;
+But huge and mighty forms, that do not live
+Like living men, moved slowly through the mind
+By day, and were a trouble to my dreams.`,
+      'poem-4':`“Had he and I but met
+By some old ancient inn,
+We should have sat us down to wet
+Right many a nipperkin!
+
+“But ranged as infantry,
+And staring face to face,
+I shot at him as he at me,
+And killed him in his place.
+
+“I shot him dead because—
+Because he was my foe,
+Just so: my foe of course he was;
+That’s clear enough; although
+
+“He thought he’d ’list, perhaps,
+Off-hand like—just as I—
+Was out of work—had sold his traps—
+No other reason why.
+
+“Yes; quaint and curious war is!
+You shoot a fellow down
+You’d treat if met where any bar is,
+Or help to half-a-crown.”`,
+      'poem-5':`I was a cottage-maiden
+Hardened by sun and air,
+Contented with my cottage-mates,
+Not mindful I was fair.
+Why did a great lord find me out
+And praise my flaxen hair?
+Why did a great lord find me out
+To fill my heart with care?
+
+He lured me to his palace-home—
+Woe’s me for joy thereof—
+To lead a shameless shameful life,
+His plaything and his love.
+He wore me like a silken knot,
+He changed me like a glove:
+So now I moan an unclean thing
+Who might have been a dove.
+
+O Lady Kate, my Cousin Kate,
+You grow more fair than I:
+He saw you at your father’s gate,
+Chose you and cast me by.
+He watched your steps along the lane,
+Your sport among the rye:
+He lifted you from mean estate
+To sit with him on high.
+
+Because you were so good and pure
+He bound you with his ring:
+The neighbours call you good and pure,
+Call me an outcast thing.
+Even so I sit and howl in dust
+You sit in gold and sing:
+Now which of us has tenderer heart?
+You had the stronger wing.
+
+O Cousin Kate, my love was true,
+Your love was writ in sand:
+If he had fooled not me but you,
+If you stood where I stand,
+He had not won me with his love
+Nor bought me with his land:
+I would have spit into his face
+And not have taken his hand.
+
+Yet I’ve a gift you have not got
+And seem not like to get:
+For all your clothes and wedding-ring
+I’ve little doubt you fret.
+My fair-haired son, my shame, my pride,
+Cling closer, closer yet:
+Your sire would give broad lands for one
+To wear his coronet.`,
+      'poem-7':`I
+Half a league, half a league,
+Half a league onward,
+All in the valley of Death
+Rode the six hundred.
+“Forward, the Light Brigade!
+Charge for the guns!” he said.
+Into the valley of Death
+Rode the six hundred.
+
+II
+“Forward, the Light Brigade!”
+Was there a man dismayed?
+Not though the soldier knew
+Someone had blundered.
+Theirs not to make reply,
+Theirs not to reason why,
+Theirs but to do and die.
+Into the valley of Death
+Rode the six hundred.
+
+III
+Cannon to right of them,
+Cannon to left of them,
+Cannon in front of them
+Volleyed and thundered;
+Stormed at with shot and shell,
+Boldly they rode and well,
+Into the jaws of Death,
+Into the mouth of hell
+Rode the six hundred.
+
+IV
+Flashed all their sabres bare,
+Flashed as they turned in air
+Sabring the gunners there,
+Charging an army, while
+All the world wondered.
+Plunged in the battery-smoke
+Right through the line they broke;
+Cossack and Russian
+Reeled from the sabre-stroke
+Shattered and sundered.
+Then they rode back, but not
+Not the six hundred.
+
+V
+Cannon to right of them,
+Cannon to left of them,
+Cannon behind them
+Volleyed and thundered;
+Stormed at with shot and shell,
+While horse and hero fell.
+They that had fought so well
+Came through the jaws of Death,
+Back from the mouth of hell,
+All that was left of them,
+Left of six hundred.
+
+VI
+When can their glory fade?
+O the wild charge they made!
+All the world wondered.
+Honour the charge they made!
+Honour the Light Brigade,
+Noble six hundred!`
+    };
+    const words={};Object.values(details).forEach(d=>(d.gloss||[]).forEach(([w,meaning])=>words[w.toLowerCase()]=meaning));
+    const wordKeys=Object.keys(words).sort((a,b)=>b.length-a.length);
+    const makeWordPattern=()=>new RegExp(String.fromCharCode(92)+'b('+wordKeys.join('|')+')'+String.fromCharCode(92)+'b','gi');
+    function compactMeaning(meaning){const parts=meaning.split(/\.\s*Here:\s*/i);const general=(parts[0]||'').replace(/^General:\s*/i,'').trim().split(/\s+/).slice(0,6).join(' ');const context=(parts[1]||'').trim().split(/\s+/).slice(0,6).join(' ');return context?'Dictionary: '+general+' · Here: '+context:'Dictionary: '+general}
+    function tip(term,meaning){const el=document.createElement('span');el.className='glossary-term';el.tabIndex=0;el.textContent=term;el.dataset.tip=compactMeaning(meaning);return el}
+    const anthologyURL='https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/teaching-and-learning-materials/Poetry_Anthology_web_2019_Final.pdf';
+    function renderRich(poem){const d=details[poem.id];if(!d)return;poem.querySelectorAll('.point').forEach(point=>point.remove());const layout=document.createElement('div');layout.className='deep-dive';
+      const read=document.createElement('section');read.className='reading-card';read.innerHTML='<h3>Text &amp; phrase anchors</h3><p>Use the anchors to find the matching moment in the poem. Hover or focus on highlighted glossary terms for a short definition.</p>';
+      if(d.protected){const official=document.createElement('a');official.className='read-link';official.href=anthologyURL;official.target='_blank';official.rel='noopener noreferrer';official.textContent='Open the official Pearson anthology (full poem) ↗';read.appendChild(official)}
+      if(d.link){const a=document.createElement('a');a.className='read-link';a.href=d.link[1];a.target='_blank';a.rel='noopener noreferrer';a.textContent=d.link[0]+' ↗';read.appendChild(a)}
+      (d.anchors||[]).forEach(([q,note])=>{const qel=document.createElement('div');qel.className='anchor';qel.textContent=q;const sm=document.createElement('small');sm.textContent=note;qel.appendChild(sm);read.appendChild(qel)});
+      if(d.protected){const p=document.createElement('p');p.className='section-kicker';p.textContent='Add your anthology text';read.appendChild(p);const msg=document.createElement('p');msg.textContent='The complete text is still in copyright, so this guide uses only short phrase anchors. Paste your class copy here to keep it beside the notes; it stays saved in this browser.';read.appendChild(msg);const area=document.createElement('textarea');area.placeholder='Paste the poem from your anthology…';area.setAttribute('aria-label','Your anthology text for '+poem.querySelector('h2').textContent);const key='annotation-copy-'+poem.id;area.value=localStorage.getItem(key)||'';const preview=document.createElement('div');preview.className='poem-preview';function makePreview(){preview.replaceChildren();const text=area.value;if(!text){preview.textContent='Your pasted poem will appear here. Hover over highlighted words for general and poem-specific meanings.';return}const regex=makeWordPattern();let last=0,m;while((m=regex.exec(text))){preview.append(document.createTextNode(text.slice(last,m.index)));const mark=document.createElement('span');mark.className='inline-word';mark.tabIndex=0;mark.textContent=m[0];mark.dataset.tip=compactMeaning(words[m[0].toLowerCase()]);preview.appendChild(mark);last=regex.lastIndex}preview.append(document.createTextNode(text.slice(last)))}area.addEventListener('input',()=>{localStorage.setItem(key,area.value);makePreview()});makePreview();read.append(area,preview)}else{const msg=document.createElement('p');msg.textContent='This poem is public domain. The complete text is included below, with glossary words highlighted for hover definitions.';read.appendChild(msg);const full=document.createElement('div');full.className='full-poem';const text=publicFull[poem.id]||'';const regex=makeWordPattern();let last=0,m;while((m=regex.exec(text))){full.append(document.createTextNode(text.slice(last,m.index)));const mark=document.createElement('span');mark.className='inline-word';mark.tabIndex=0;mark.textContent=m[0];mark.dataset.tip=compactMeaning(words[m[0].toLowerCase()]);full.appendChild(mark);last=regex.lastIndex}full.append(document.createTextNode(text.slice(last)));read.appendChild(full)}
+      const mc=messageContext[poem.id];const analysis=document.createElement('section');analysis.className='analysis-card';analysis.innerHTML='<h3>Detailed annotations</h3><div class="section-kicker">1. Message</div><p>'+mc.message+'</p><div class="section-kicker">2. Context</div><p>'+mc.context+'</p><div class="section-kicker">3. Language: key-word analysis</div>';
+      languageNotes[poem.id].forEach(([anchor,point])=>{const row=document.createElement('div');row.className='anno-row';const q=document.createElement('div');q.className='anno-anchor';q.textContent='↗ '+anchor;const txt=document.createElement('div');txt.className='anno-text';txt.textContent=point;row.append(q,txt);analysis.appendChild(row)});
+      analysis.insertAdjacentHTML('beforeend','<div class="section-kicker">4. Structure</div><p>'+d.struct+'</p><div class="section-kicker">5. Form</div><p>'+d.form+'</p><div class="section-kicker">6. Word meanings</div>');
+      const glossary=document.createElement('div');glossary.className='glossary';(d.gloss||[]).forEach(([w,m])=>glossary.appendChild(tip(w,m)));analysis.appendChild(glossary);const comp=document.createElement('div');comp.className='compare-box';comp.innerHTML='<strong>Useful comparisons:</strong> '+d.compare;analysis.appendChild(comp);layout.append(read,analysis);poem.appendChild(layout)}
+    document.querySelectorAll('.poem').forEach(renderRich);
+    const wordTip=document.createElement('div');wordTip.id='word-tooltip';wordTip.setAttribute('role','tooltip');document.body.appendChild(wordTip);
+    function showWordTip(target){const definition=target.dataset.tip;if(!definition)return;wordTip.textContent=definition;wordTip.style.display='block';const rect=target.getBoundingClientRect();const width=wordTip.offsetWidth;const height=wordTip.offsetHeight;let left=rect.right+7;if(left+width>window.innerWidth-8)left=rect.left-width-7;if(left<8)left=8;let top=rect.top;if(top+height>window.innerHeight-8)top=window.innerHeight-height-8;if(top<8)top=8;wordTip.style.left=left+'px';wordTip.style.top=top+'px'}
+    function hideWordTip(){wordTip.style.display='none'}
+    document.addEventListener('pointerover',event=>{const target=event.target.closest?.('.inline-word,.glossary-term');if(target)showWordTip(target)});
+    document.addEventListener('pointerout',event=>{const target=event.target.closest?.('.inline-word,.glossary-term');if(target&&!target.contains(event.relatedTarget))hideWordTip()});
+    document.addEventListener('focusin',event=>{const target=event.target.closest?.('.inline-word,.glossary-term');if(target)showWordTip(target)});
+    document.addEventListener('focusout',event=>{if(event.target.closest?.('.inline-word,.glossary-term'))hideWordTip()});
+    document.addEventListener('scroll',hideWordTip,true);window.addEventListener('resize',hideWordTip);
+  })();
+  </script>
+</body>
+</html>
